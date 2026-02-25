@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习打卡网站</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 欢迎页面 -->
+    <div id="welcomePage" class="page active">
+        <div class="welcome-container">
+            <h1>欢迎使用学习打卡</h1>
+            <p>记录你的学习进度，培养良好的学习习惯</p>
+            <button id="startButton">开始使用</button>
+        </div>
+    </div>
+
+    <!-- 设置页面 -->
+    <div id="setupPage" class="page">
+        <div class="setup-container">
+            <h1>个性化设置</h1>
+            <div class="setup-form">
+                <div class="form-group avatar-setup">
+                    <label>头像</label>
+                    <div class="avatar-container">
+                        <img id="setupAvatar" src="https://via.placeholder.com/80" alt="头像" class="setup-avatar">
+                        <button id="changeSetupAvatar" class="avatar-button">更换头像</button>
+                        <input type="file" id="setupAvatarInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="nickname">昵称 <span class="required">*</span></label>
+                    <input type="text" id="nickname" placeholder="请输入你的昵称" required>
+                </div>
+                <div class="form-group">
+                    <label for="motivation">激励语</label>
+                    <textarea id="motivation" placeholder="输入一句激励自己的话（可选）"></textarea>
+                </div>
+                <button id="saveSetup">保存设置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主功能页面 -->
+    <div id="mainPage" class="page">
+        <div class="container">
+            <header>
+                <div class="header-top">
+                    <div class="header-left">
+                        <div class="avatar-container">
+                            <img id="userAvatar" src="https://via.placeholder.com/60" alt="头像" class="avatar">
+                        </div>
+                        <h1 id="userNickname">用户昵称</h1>
+                    </div>
+                    <div class="header-right">
+                        <div id="currentTime" class="current-time"></div>
+                    </div>
+                </div>
+                <p id="motivationText">学而不思则罔，思而不学则殆</p>
+                <div class="header-buttons">
+                    <button id="gotoSubjectPage" class="header-button">科目管理</button>
+                    <button id="gotoCheckinPage" class="header-button">学习打卡</button>
+                    <button id="gotoSettingsPage" class="header-button">设置</button>
+                </div>
+            </header>
+
+            <main>
+                <!-- 学习统计 -->
+                <section class="stats-section">
+                    <h2>学习统计</h2>
+                    <div id="statsContent" class="stats-content">
+                        <!-- 统计内容将通过JavaScript生成 -->
+                    </div>
+                </section>
+
+                <!-- 每日学习统计 -->
+                <section class="daily-stats-section">
+                    <h2>每日学习时长</h2>
+                    <div id="dailyStatsContent" class="daily-stats-content">
+                        <!-- 每日统计内容将通过JavaScript生成 -->
+                    </div>
+                </section>
+
+                <!-- 历史记录 -->
+                <section class="history-section">
+                    <h2>历史记录</h2>
+                    <div id="historyList" class="history-list">
+                        <!-- 历史记录将通过JavaScript生成 -->
+                    </div>
+                </section>
+            </main>
+
+            <footer>
+                <p>&copy; 2026 学习打卡网站</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 科目管理页面 -->
+    <div id="subjectPage" class="page">
+        <div class="container">
+            <header>
+                <div class="header-left">
+                    <h1>科目管理</h1>
+                </div>
+                <div class="header-right">
+                    <button id="backToMainFromSubject" class="header-button">返回主页</button>
+                </div>
+            </header>
+
+            <main>
+                <section class="subject-section">
+                    <div class="subject-input">
+                        <input type="text" id="subjectName" placeholder="输入科目名称">
+                        <button id="addSubject">添加科目</button>
+                    </div>
+                    <div id="subjectList" class="subject-list">
+                        <!-- 科目列表将通过JavaScript生成 -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 打卡页面 -->
+    <div id="checkinPage" class="page">
+        <div class="container">
+            <header>
+                <div class="header-left">
+                    <h1>学习打卡</h1>
+                </div>
+                <div class="header-right">
+                    <button id="backToMainFromCheckin" class="header-button">返回主页</button>
+                </div>
+            </header>
+
+            <main>
+                <section class="checkin-section">
+                    <div id="checkinForm" class="checkin-form">
+                        <select id="checkinSubject">
+                            <option value="">选择科目</option>
+                            <!-- 科目选项将通过JavaScript生成 -->
+                        </select>
+                        <input type="number" id="studyHours" placeholder="学习时长(小时)" min="0.1" step="0.1">
+                        <textarea id="studyNotes" placeholder="心得总结：分享今天的学习心得体会"></textarea>
+                        <button id="submitCheckin">提交打卡</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 设置页面 -->
+    <div id="settingsPage" class="page">
+        <div class="container">
+            <header>
+                <div class="header-left">
+                    <h1>设置</h1>
+                </div>
+                <div class="header-right">
+                    <button id="backToMainFromSettings" class="header-button">返回主页</button>
+                </div>
+            </header>
+
+            <main>
+                <section class="settings-section">
+                    <h2>个人信息</h2>
+                    <div class="form-group avatar-setup">
+                        <label>头像</label>
+                        <div class="avatar-container">
+                            <img id="settingsAvatar" src="https://via.placeholder.com/80" alt="头像" class="setup-avatar">
+                            <button id="changeSettingsAvatar" class="avatar-button">更换头像</button>
+                            <input type="file" id="settingsAvatarInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsNickname">昵称</label>
+                        <input type="text" id="settingsNickname" placeholder="请输入你的昵称">
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsMotivation">激励语</label>
+                        <textarea id="settingsMotivation" placeholder="输入一句激励自己的话（可选）"></textarea>
+                    </div>
+                    <button id="saveSettings">保存设置</button>
+                </section>
+
+                <section class="settings-section">
+                    <h2>重置数据</h2>
+                    <p>重置将清除所有数据，包括科目、打卡记录和个人设置。</p>
+                    <button id="resetData" class="reset-button">重置所有数据</button>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 庆祝页面 -->
+    <div id="celebrationPage" class="page">
+        <div class="celebration-container">
+            <h1>🎉 恭喜你！</h1>
+            <p>今天的学习任务完成啦！</p>
+            <div id="confetti-container"></div>
+            <button id="backToMain">返回主页</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
